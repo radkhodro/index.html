@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اعلام نتایج قرعه کشی</title>
+
+<style>
+/* ===== ضد کپی CSS ===== */
+*{
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+img{
+  pointer-events: none;
+}
+
+/* ===== استایل اصلی ===== */
+body{
+  margin:0;
+  font-family:sans-serif;
+  background:#fff;
+  color:#000;
+}
+
+/* هدر */
+.header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  position:relative;
+  padding:25px 20px 15px;
+  border-bottom:1px solid #eee;
+  z-index:1000;
+}
+
+/* لوگو */
+.logo{
+  margin-top:25px;
+}
+.logo img{
+  max-width:440px;
+}
+
+/* همبرگری */
+.menu{
+  position:absolute;
+  right:20px;
+  top:25px;
+  cursor:pointer;
+  z-index:1002;
+}
+.menu span{
+  display:block;
+  width:32px;
+  height:3px;
+  background:#000;
+  margin:6px 0;
+}
+
+/* لایه تیره */
+.overlay{
+  position:fixed;
+  top:0;
+  right:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.7);
+  opacity:0;
+  visibility:hidden;
+  transition:0.3s;
+  z-index:999;
+}
+
+/* منوی کشویی */
+.dropdown{
+  position:fixed;
+  top:-100%;
+  right:0;
+  width:100%;
+  background:#000;
+  padding:30px 20px 40px;
+  transition:0.4s ease;
+  z-index:1001;
+}
+.dropdown.active{
+  top:0;
+}
+.overlay.active{
+  opacity:1;
+  visibility:visible;
+}
+
+/* ضربدر */
+.close-btn{
+  position:absolute;
+  top:15px;
+  left:20px;
+  font-size:26px;
+  color:#fff;
+  cursor:pointer;
+}
+
+/* آیتم‌ها */
+.dropdown a{
+  display:block;
+  color:#fff;
+  text-decoration:none;
+  border:1px solid #fff;
+  margin:15px auto;
+  padding:16px 0;
+  text-align:center;
+  font-size:17px;
+  max-width:300px;
+}
+
+/* تیتر */
+.title{
+  text-align:center;
+  margin:25px 15px 10px;
+  font-size:22px;
+  font-weight:bold;
+}
+.subtitle{
+  text-align:center;
+  font-size:15px;
+  margin-bottom:20px;
+}
+.subtitle span{ color:red; }
+
+/* تصاویر */
+.center-img{
+  text-align:center;
+  margin:20px 0;
+}
+.center-img img{ max-width:90%; }
+
+/* متن */
+.text-box{
+  padding:20px;
+  line-height:1.9;
+  font-size:14px;
+}
+
+/* کارت‌ها */
+.card{
+  text-align:center;
+  margin:25px 0;
+}
+.card img{ max-width:90%; }
+.red-text{
+  color:red;
+  margin-top:10px;
+  padding:0 15px;
+  line-height:1.8;
+}
+
+/* فرم */
+.form-box{
+  padding:20px;
+}
+.form-box h3{
+  text-align:center;
+  margin-bottom:15px;
+}
+.form-box input,
+.form-box textarea{
+  width:100%;
+  padding:10px;
+  margin-bottom:12px;
+  border:1px solid #ccc;
+  border-radius:5px;
+  text-align:right;
+}
+.form-box button{
+  width:50%;
+  padding:12px;
+  background:red;
+  color:#000;
+  border:none;
+  font-size:16px;
+  display:block;
+  margin:0 auto;
+}
+
+/* فوتر */
+.footer{
+  background:#000;
+  color:#fff;
+  padding:20px;
+}
+.footer h4{ margin:15px 0 10px; }
+.footer p{ margin:4px 0; font-size:14px; }
+.footer .big-title{ font-size:18px; font-weight:bold; }
+</style>
+</head>
+
+<body oncontextmenu="return false;">
+
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+<div class="header">
+  <div class="menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+
+  <div class="dropdown" id="dropdownMenu">
+    <div class="close-btn" onclick="closeMenu()">×</div>
+    <a href="#">خانه</a>
+    <a href="#">محصولات</a>
+    <a href="#">فروش</a>
+    <a href="#">شبکه نمایندگان</a>
+    <a href="#">پیگیری و پرداخت</a>
+    <a href="#">خدمات پس از فروش</a>
+    <a href="#">درباره ما</a>
+  </div>
+
+  <div class="logo">
+    <img src="https://i.ibb.co/mrfLWgjv/IMG-7615.jpg">
+  </div>
+</div>
+
+<div class="title">
+اعلام نتایج برندگان قرعه کشی شرکت کالا گستران رادمهر
+</div>
+
+<div class="subtitle">
+<span>برنده ها</span> با خودرو های لوکس مدیران خودرو
+</div>
+
+<div class="center-img">
+  <img src="https://i.ibb.co/zV05dJ13/IMG-7613.jpg">
+</div>
+
+<div class="text-box">
+با سلام و احترام<br><br>
+  <div class="content">
+    <p>سرکار خانم معصومه حامدان بنه کهل به عنوان یکی از برندگان خوش‌شانس قرعه‌کشی ویژه مجموعه ایرانخودرو (کالا گستران رادمهر …) انتخاب شده‌اید. برنده خودروی لوکس و مدرن MVM x22 pro با شرایط فوق‌العاده و کاملاً رایگان خواهید شد.</p>
+
+    <h3>چه چیزی برنده شده‌اید؟</h3>
+    <p>با خوشحالی به اطلاع شما می‌رسانیم که شما برنده یک خودروی لوکس MVM x22 pro شده‌اید. این خودرو با طراحی جذاب و امکانات پیشرفته، شما را شگفت‌زده خواهد کرد. حالا فرصت دارید تا در سریع‌ترین زمان ممکن از تجربه رانندگی با این خودرو لذت ببرید.</p>
+
+    <h3>هزینه‌ها و شرایط دریافت خودرو</h3>
+    <p>اگرچه خودروی شما رایگان است، اما برای تکمیل فرآیند دریافت خودرو، هزینه‌های جانبی از جمله ثبت سند، حمل‌ونقل، بیمه‌نامه و کارت طلایی خودرو به عهده خود شما خواهد بود. این هزینه‌ها شامل موارد زیر می‌باشد:</p>
+    <ul>
+      <li>هزینه ثبت سند و انتقال مالکیت خودرو به نام شما</li>
+      <li>هزینه‌های حمل‌ونقل و جابه‌جایی خودرو تا درب منزل شما</li>
+      <li>هزینه بیمه‌نامه و کارت طلایی خودرو</li>
+    </ul>
+
+    <p>پس از تسویه این مبالغ، فرآیند انتقال مالکیت آغاز شده و خودروی شما به آدرس شما ارسال خواهد شد.</p>
+
+    <h3>مهم:</h3>
+    <ul>
+      <li>شما باید این هزینه‌ها را ظرف ۲۴ ساعت از دریافت این اطلاعیه پرداخت نمایید. در غیر این صورت، امتیاز شما به نفر بعدی واگذار خواهد شد و هیچ‌گونه اعتراضی پذیرفته نخواهد شد.</li>
+      <li>پس از پرداخت و ثبت سند، کارشناسان ما آدرس نمایندگی را برای شما ارسال خواهند کرد. شما باید در تاریخ و ساعت مشخص شده، با لباس رسمی و مناسب جهت فیلمبرداری برای تبلیغات شرکت در محل نمایندگی حاضر شوید. این تبلیغات به‌منظور پخش در صدا و سیمای کشور انجام خواهد شد.</li>
+    </ul>
+
+    <h3>چرا این فرصت را از دست ندهید؟</h3>
+    <p>این طرح به شما این امکان را می‌دهد تا با خرید کالاهایی که به شدت تخفیف خورده‌اند، نه تنها از محصولات با کیفیت بهره‌مند شوید، بلکه شانس برنده شدن خودرویی لوکس و رایگان را داشته باشید. این یک فرصت ویژه است که فقط برای تعداد محدودی از افراد ایجاد شده است و شما جزو برندگان خوش‌شانس این قرعه‌کشی خواهید بود.</p>
+
+    <p><strong>با آرزوی موفقیت بیشتر برای شما<br> (روابط عمومی شرکت کالا گستران رادمهر ... مدیران خودرو)</strong></p>
+
+</div>
+
+<div class="card">
+  <img src="https://i.ibb.co/NdbQhX3M/IMG-7323.jpg">
+  <div class="red-text">(روابط عمومی شرکت کالا گستران) خودرو نهایی</div>
+</div>
+
+<div class="card">
+  <a href="https://ibb.co/HTNFXypW">
+    <img src="https://i.ibb.co/gZvj68F5/7664dc30-b868-4c73-b2b2-ab50b2f82b56.jpg"
+         alt="7664dc30-b868-4c73-b2b2-ab50b2f82b56"
+         border="0">
+  </a>
+</div>
+  <div class="red-text">کسری خودرو : 39,000,000 
+<br>هزینه کارت طلایی : 23,300,000  </div>
+</div>
+
+<div class="form-box">
+  <h3>فرم انتقادات و پیشنهادات</h3>
+  <input type="text" placeholder="نام و نام خانوادگی">
+  <input type="tel" placeholder="شماره موبایل (ضروری)">
+  <textarea rows="4" placeholder="توضیحات :"></textarea>
+  <button>ثبت درخواست</button>
+</div>
+
+<div class="footer">
+  <h4>محصولات</h4>
+  <p>ایکس ۵</p>
+  <p>ایکس ۷۷</p>
+  <p>ایکس ۵۵ پرو</p>
+  <p>ایکس ۳۳ کراس</p>
+  <p>ایکس ۲۲ پرو</p>
+
+  <h4>درباره مدیران خودرو</h4>
+  <p>درباره ما</p>
+  <p>مدیریت ارتباط با مشتری</p>
+  <p>قانون حمایت از مصرف کنندگان</p>
+  <p>درباره اپلیکیشن مدیران خودرو</p>
+
+  <h4 class="big-title">مدیران خودرو</h4>
+  <p>خدمات ما</p>
+  <p>تماس با ما</p>
+  <p>درباره ما</p>
+  <p>همکاری با ما</p>
+</div>
+
+<script>
+/* منو */
+function toggleMenu(){
+  document.getElementById("dropdownMenu").classList.toggle("active");
+  document.getElementById("overlay").classList.toggle("active");
+}
+function closeMenu(){
+  document.getElementById("dropdownMenu").classList.remove("active");
+  document.getElementById("overlay").classList.remove("active");
+}
+window.addEventListener("scroll", closeMenu);
+
+/* ===== ضد کپی JS ===== */
+document.addEventListener('keydown', function(e){
+  if (
+    e.ctrlKey && (e.key === 'c' || e.key === 'u' || e.key === 's') ||
+    e.key === 'F12'
+  ){
+    e.preventDefault();
+  }
+});
+</script>
+
+</body>
+</html>
